@@ -36,15 +36,24 @@ class Vista(tk.Frame):
         self.etiqueta = tk.Label(self, text="0", font=("Arial", 24))
         self.etiqueta.pack(pady=10)
 
+        # BOTONES ORIGINALES (SE MANTIENEN TODOS)
         boton_sumar = tk.Button(self, text="Incrementar", command=self.controlador.incrementar)
         boton_sumar.pack(side=tk.LEFT, padx=5)
 
         boton_restar = tk.Button(self, text="Decrementar", command=self.controlador.decrementar)
         boton_restar.pack(side=tk.LEFT, padx=5) 
         
-
         boton_reset = tk.Button(self, text="Reiniciar", command=self.controlador.reiniciar)
         boton_reset.pack(side=tk.LEFT, padx=5)
+
+        # BOTONES ADICIONALES QUE PIDEN (+ y -) - SE AGREGAN SIN ELIMINAR NADA
+        boton_mas_simple = tk.Button(self, text="+", command=self.controlador.incrementar,
+                                    font=("Arial", 14), width=3)
+        boton_mas_simple.pack(side=tk.LEFT, padx=5)
+
+        boton_menos_simple = tk.Button(self, text="-", command=self.controlador.decrementar,
+                                      font=("Arial", 14), width=3)
+        boton_menos_simple.pack(side=tk.LEFT, padx=5)
 
     def actualizar(self, valor):
         self.etiqueta.config(text=str(valor))
